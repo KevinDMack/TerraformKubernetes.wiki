@@ -1,1 +1,1 @@
-# Understanding the template
+This page provides a description of the terraform template being leveraged to assist in making changes.
