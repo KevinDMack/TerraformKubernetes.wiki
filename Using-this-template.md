@@ -1,4 +1,3 @@
-# TerraformKubernetes
 A template for building a kubernetes environment with a master and worker nodes with terraform and packer.
 
 ## Intention:
@@ -73,17 +72,21 @@ packer build -var-file sus1.json ubuntu.json
 This will take a while to execute but will ultimately create an image in a resource group for use when creating your virtual machines.
 
 ### Executing Terraform Template
-To execute the terraform template, you need to return to the top level and execute the following.
+First, go into sus1\environment.tfvars and increase the count of lkma to 1.  This will tell it to create one master.
+
+Then execute the terraform template, you need to return to the top level and execute the following.
 
 `./tf-deploy.sh -c azure -e sus1 -a apply -t azurerm_key_vault.kub-kv`
 
-This will create the key-vault required, it must be present before the master can be created.
+This will create the key-vault required, it must be present before the master can be created.  
 
-Next go into sus1\environment.tfvars and increase the count of lkma to 1.  This will tell it to create one master.
+After that, run the following command to perform a "plan" for the rest of the terraform template.
+
+*Note: The keyvault command also created a service principal that will need at minimum "read" rights on the target subscription.  Make sure you grant these permissions*
 
 `./tf-deploy.sh -c azure -e sus1 -a plan`
 
-This will generate the plan for your review.
+This will generate the plan for your review.  Once you are comfortable with this plan.  
 
 `./tf-deploy.sh -c azure -e sus1 -a apply`
 
