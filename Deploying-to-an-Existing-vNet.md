@@ -7,7 +7,8 @@ Step 2.)  We need to get the resource ids of the subnet that you want to deploy 
  
 az network vnet subnet list -g {Resource Group} --vnet-name {Name of VNET}
  
-This will get you a JSON dump of all the subnets in the vnet you want to deploy to, and each entry will look like the following, grab the highlighted value as the “Resource id” of the subnet
+This will get you a JSON dump of all the subnets in the vnet you want to deploy to, and each entry will look like the following, grab the highlighted value as the “Resource id” of the subnet:
+```
 {
     "addressPrefix": "10.8.2.0/24",
     "addressPrefixes": null,
@@ -38,8 +39,10 @@ This will get you a JSON dump of all the subnets in the vnet you want to deploy 
     ],
     "type": "Microsoft.Network/virtualNetworks/subnets"
   }
+```
  
 Now go into lkma.tf and update the following values (line 178)
+```
 module "lkma" {
   source = "modules/create_vm_linux"
   os_code = "l"
@@ -64,8 +67,10 @@ module "lkma" {
   data_disk_size = "${lookup(var.data_disk_sizes, "lkma", 0)}"
   vm_extensions_command = "sudo /var/tmp/kubemaster.sh '${element(concat(azurerm_azuread_application.kub-ad-app-kv1.*.application_id, list("")), 0)}' '${element(concat(random_string.kub-rs-pd-kv.*.result, list("")), 0)}' '${var.environment_code}${var.deployment_code}${var.location_code}lkub-kv1' '${var.keyvault_tenantid}'"
 }
+```
  
 And then go to lkwn.tf, and update the same (line 164)
+```
 module "lkwn" {
   source = "modules/create_vm_linux"
   os_code = "l"
@@ -91,5 +96,6 @@ module "lkwn" {
   data_disk_size = "${lookup(var.data_disk_sizes, "lkwn", 0)}"
   vm_extensions_command = "${lookup(var.instance_counts, "lkma", 0) == 0 ? "" : "sudo /var/tmp/kubenode.sh '${element(concat(azurerm_azuread_application.kub-ad-app-kv1.*.application_id,list("")), 0)}' '${element(concat(random_string.kub-rs-pd-kv.*.result, list("")), 0)}' '${var.environment_code}${var.deployment_code}${var.location_code}lkub-kv1' '${var.keyvault_tenantid}'"}"
 }
+```
  
  Then zero-out the template (redeploy with 0’s) to make sure all resources are cleaned up.  And then re-run the template for lkma =1, and then re-run the template for lkwn={X} to deploy the cluster. 
