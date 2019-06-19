@@ -5,6 +5,7 @@ This guide is designed to help you navigate the use of this template to standup 
 * **[Configure Terraform Development Environment](https://github.com/KevinDMack/TerraformKubernetes/wiki/Configuring-Terraform-Development-Environment)**:  This page provides details on how to setup your locale machine to leverage this template and do development using Terraform, Packer, and VSCode.
 * **[Use this template](https://github.com/KevinDMack/TerraformKubernetes/wiki/Using-this-template)**:  This document walks you through how to leverage this template to build out your kubernetes environment.
 * **[Understanding the template](https://github.com/KevinDMack/TerraformKubernetes/wiki/Understanding-the-Template)**:  This page describes how to understand the Terraform Template being used and walks you through its structure.
+* **[Deploying the template to an existing virtual network](https://github.com/KevinDMack/TerraformKubernetes/wiki/Deploying-Template-to-an-Existing-Virtual-Network)**:  This will help give you the steps required to deploy this template to an existing virtual network, as opposed to an all new one (default behavior).
 
 ## Key Contributors!
 A special thanks to the following people who contributed to this template:
